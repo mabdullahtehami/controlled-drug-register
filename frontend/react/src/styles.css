@@ -1,0 +1,184 @@
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --ink: #1c2733;
+  --muted: #7a8794;
+  --line: #e4e9ef;
+  --brand: #14532d;
+  --brand-2: #1a6b3c;
+  --accent: #0b57d0;
+  --danger: #c62828;
+  --warn: #e65100;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.app { max-width: 1280px; margin: 0 auto; padding: 16px 20px 40px; }
+
+/* ------------------------------------------------ header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  padding: 16px 22px;
+  border-radius: 12px;
+}
+.brand { display: flex; gap: 14px; align-items: center; }
+.logo {
+  background: #fff;
+  color: var(--brand);
+  font-weight: 800;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 18px;
+}
+header h1 { margin: 0; font-size: 20px; }
+header small { opacity: 0.85; }
+.who { text-align: right; }
+.who label { display: block; font-size: 11px; opacity: 0.8; }
+.who input {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  width: 180px;
+}
+
+/* ------------------------------------------------ nav */
+nav { display: flex; gap: 6px; margin: 14px 0; flex-wrap: wrap; }
+nav button {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--muted);
+}
+nav button.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+/* ------------------------------------------------ generic */
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+h2 { margin: 6px 0 12px; font-size: 16px; }
+h2 + .muted { margin-top: -6px; }
+.muted { color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 16px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #f7f9fb; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+td small { display: block; color: var(--muted); font-size: 12px; }
+tbody tr:hover { background: #fafbfd; }
+.notes { max-width: 220px; font-size: 12px; color: var(--muted); }
+
+/* ------------------------------------------------ dashboard */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.card {
+  background: #f7f9fb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card span { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+.card strong { font-size: 26px; color: var(--brand); }
+
+.alerts { list-style: none; padding: 0; display: grid; gap: 8px; }
+.alerts li { padding: 10px 14px; border-radius: 8px; border-left: 4px solid; background: #fff; }
+.alerts .warn { border-color: var(--warn); background: #fff4e6; color: var(--warn); }
+.alerts .danger { border-color: var(--danger); background: #fdecea; color: var(--danger); }
+
+/* ------------------------------------------------ pills / status */
+.pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eef1f5;
+  color: #45505c;
+}
+.pill.received, .pill.transferred-in, .pill.adjustment-\(\+\) { background: #e6f4ea; color: #137333; }
+.pill.supplied { background: #e8f0fe; color: var(--accent); }
+.pill.destroyed, .pill.adjustment-\(-\) { background: #fdecea; color: var(--danger); }
+.pill.returned-to-supplier, .pill.transferred-out { background: #fff4e6; color: var(--warn); }
+
+.status { padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; background: #e6f4ea; color: #137333; }
+.status.low-stock { background: #fdecea; color: var(--danger); }
+.status.expiring { background: #fff4e6; color: var(--warn); }
+
+/* ------------------------------------------------ forms */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0; }
+fieldset.danger { border-color: #f3c6c2; background: #fffafa; }
+legend { font-weight: 700; font-size: 13px; color: var(--brand); padding: 0 6px; }
+fieldset.danger legend { color: var(--danger); }
+label { display: block; margin-bottom: 10px; font-size: 12px; color: var(--muted); font-weight: 600; }
+input, select, textarea {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #cfe0ff; border-color: var(--accent); }
+.wide { grid-column: 1 / -1; }
+
+.actions { margin-top: 16px; }
+button.primary {
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  padding: 11px 26px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.primary:hover { background: var(--brand-2); }
+
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.toolbar input, .toolbar select { margin-top: 0; width: auto; min-width: 200px; }
+.toolbar button {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.toolbar button:hover { background: #f2f5f8; }
+.spacer { flex: 1; }
+
+.toast { padding: 11px 14px; border-radius: 8px; margin-bottom: 14px; font-weight: 600; }
+.toast.ok { background: #e6f4ea; color: #137333; }
+.toast.err { background: #fdecea; color: var(--danger); }
+
+/* ------------------------------------------------ print */
+@media print {
+  header, nav, footer, .toolbar button, .actions { display: none !important; }
+  body { background: #fff; }
+  section { border: 0; padding: 0; }
+  .app { max-width: none; padding: 0; }
+}
