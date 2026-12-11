@@ -4,6 +4,7 @@ Run:  uvicorn main:app --reload --port 8000
 """
 import csv
 import io
+import os
 from datetime import date, datetime
 
 import psycopg
@@ -13,8 +14,11 @@ from fastapi.responses import StreamingResponse
 from psycopg.rows import dict_row
 from pydantic import BaseModel
 
-# PostgreSQL connection (apna password yahan set hai)
-DSN = "host=localhost port=5432 dbname=cd_register user=postgres password=tehami2917"
+# Database connection: Vercel pe DATABASE_URL env variable, locally built-in DSN
+DSN = os.environ.get(
+    "DATABASE_URL",
+    "host=localhost port=5432 dbname=cd_register user=postgres password=tehami2917",
+).replace("channel_binding=require", "channel_binding=disable")
 
 app = FastAPI(title="Controlled Drug Register API", version="1.0")
 app.add_middleware(
