@@ -11,6 +11,24 @@ const UNITS = ['tablet', 'capsule', 'ml', 'gram', 'patch', 'bottle', 'ampoule']
 const SCHEDULES = ['CII', 'CIII', 'CIV', 'CV']
 const METHODS = ['Incineration', 'Chemical Denaturing', 'Returned to Collector', 'Licensed Waste Partner']
 
+// Field helpers live OUTSIDE the component so inputs are not re-mounted
+// on every keystroke (which used to steal focus while typing).
+const Field = ({ label, type = 'text', placeholder = '', value, onChange }) => (
+  <label>
+    {label}
+    <input type={type} value={value} placeholder={placeholder} onChange={onChange} />
+  </label>
+)
+
+const Select = ({ label, options, value, onChange }) => (
+  <label>
+    {label}
+    <select value={value} onChange={onChange}>
+      {options.map((o) => <option key={o}>{o}</option>)}
+    </select>
+  </label>
+)
+
 const empty = (user) => ({
   date: new Date().toISOString().slice(0, 10),
   txn_type: 'Supplied', item_name: '', strength: '', form: 'Tablet', schedule: 'CIII', ndc: '',
@@ -24,20 +42,7 @@ export default function EntryForm({ user, onSaved }) {
   const [msg, setMsg] = useState(null)
 
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
-  const Field = ({ k, label, type = 'text', placeholder = '' }) => (
-    <label>
-      {label}
-      <input type={type} value={f[k]} placeholder={placeholder} onChange={set(k)} />
-    </label>
-  )
-  const Select = ({ k, label, options }) => (
-    <label>
-      {label}
-      <select value={f[k]} onChange={set(k)}>
-        {options.map((o) => <option key={o}>{o}</option>)}
-      </select>
-    </label>
-  )
+  const bind = (k) => ({ value: f[k], onChange: set(k) })
 
   async function save() {
     try {
@@ -58,59 +63,59 @@ export default function EntryForm({ user, onSaved }) {
       <div className="grid">
         <fieldset>
           <legend>1. Transaction</legend>
-          <Field k="date" label="Date" type="date" />
-          <Select k="txn_type" label="Transaction type" options={TYPES} />
-          <Field k="qty" label="Quantity" type="number" />
-          <Select k="unit" label="Unit" options={UNITS} />
+          <Field label="Date" type="date" {...bind('date')} />
+          <Select label="Transaction type" options={TYPES} {...bind('txn_type')} />
+          <Field label="Quantity" type="number" {...bind('qty')} />
+          <Select label="Unit" options={UNITS} {...bind('unit')} />
         </fieldset>
 
         <fieldset>
           <legend>2. Drug details</legend>
-          <Field k="item_name" label="Drug name" />
-          <Field k="strength" label="Strength" placeholder="10mg" />
-          <Select k="form" label="Dosage form" options={FORMS} />
-          <Select k="schedule" label="DEA schedule" options={SCHEDULES} />
-          <Field k="ndc" label="NDC code" placeholder="00406-5121-01" />
-          <Field k="batch" label="Lot / batch no." />
-          <Field k="expiry" label="Expiry date" type="date" />
+          <Field label="Drug name" {...bind('item_name')} />
+          <Field label="Strength" placeholder="10mg" {...bind('strength')} />
+          <Select label="Dosage form" options={FORMS} {...bind('form')} />
+          <Select label="DEA schedule" options={SCHEDULES} {...bind('schedule')} />
+          <Field label="NDC code" placeholder="00406-5121-01" {...bind('ndc')} />
+          <Field label="Lot / batch no." {...bind('batch')} />
+          <Field label="Expiry date" type="date" {...bind('expiry')} />
         </fieldset>
 
         {f.txn_type === 'Supplied' && (
           <fieldset className="rx">
             <legend>3. Prescription (compliance check)</legend>
-            <Field k="patient" label="Patient name" />
-            <Field k="prescriber" label="Prescriber" />
-            <Field k="prescriber_dea" label="Prescriber DEA no." placeholder="KI2345671" />
-            <Field k="rx_no" label="Prescription no." />
-            <Field k="rx_date" label="Prescription date" type="date" />
-            <Field k="days_supply" label="Days supply" type="number" />
+            <Field label="Patient name" {...bind('patient')} />
+            <Field label="Prescriber" {...bind('prescriber')} />
+            <Field label="Prescriber DEA no." placeholder="KI2345671" {...bind('prescriber_dea')} />
+            <Field label="Prescription no." {...bind('rx_no')} />
+            <Field label="Prescription date" type="date" {...bind('rx_date')} />
+            <Field label="Days supply" type="number" {...bind('days_supply')} />
           </fieldset>
         )}
 
         {['Received', 'Returned to Supplier'].includes(f.txn_type) && (
           <fieldset>
             <legend>3. Supplier</legend>
-            <Field k="supplier" label="Supplier name" />
-            <Field k="invoice" label="Invoice / delivery no." />
+            <Field label="Supplier name" {...bind('supplier')} />
+            <Field label="Invoice / delivery no." {...bind('invoice')} />
           </fieldset>
         )}
 
         {f.txn_type === 'Destroyed' && (
           <fieldset className="danger">
             <legend>3. Destruction details</legend>
-            <Select k="method" label="Destruction method" options={METHODS} />
-            <Field k="witness" label="Witness name (2nd person)" />
-            <Field k="certificate" label="Destruction certificate no." />
+            <Select label="Destruction method" options={METHODS} {...bind('method')} />
+            <Field label="Witness name (2nd person)" {...bind('witness')} />
+            <Field label="Destruction certificate no." {...bind('certificate')} />
           </fieldset>
         )}
 
         <fieldset>
           <legend>4. Sign-off</legend>
-          <Field k="person" label="Recorded by (pharmacist)" />
-          <Field k="checked_by" label="Checked by (2nd check)" />
+          <Field label="Recorded by (pharmacist)" {...bind('person')} />
+          <Field label="Checked by (2nd check)" {...bind('checked_by')} />
           <label className="wide">
             Notes
-            <textarea rows="3" value={f.notes} onChange={set('notes')} />
+            <textarea rows="3" {...bind('notes')} />
           </label>
         </fieldset>
       </div>
