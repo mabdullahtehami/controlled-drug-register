@@ -177,6 +177,63 @@ button.primary:hover { background: var(--brand-2); }
 .toast.ok { background: #e6f4ea; color: #137333; }
 .toast.err { background: #fdecea; color: var(--danger); }
 
+/* ------------------------------------------------ products */
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.drug-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.drug-card:hover {
+  border-color: var(--brand);
+  box-shadow: 0 6px 16px rgba(20, 83, 45, 0.14);
+  transform: translateY(-2px);
+}
+.drug-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.drug-card h3 { margin: 0; font-size: 15px; }
+.drug-sub { color: var(--muted); font-size: 13px; margin: 3px 0 8px; }
+.drug-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.drug-foot { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.drug-foot strong { font-size: 18px; color: var(--brand); }
+.drug-exp { font-size: 12px; }
+
+.sched {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sched.cii { background: #fdecea; color: #c62828; }
+.sched.ciii { background: #fff4e6; color: #e65100; }
+.sched.civ { background: #e8f0fe; color: #0b57d0; }
+.sched.cv { background: #e6f4ea; color: #137333; }
+.sched.lg { font-size: 14px; padding: 6px 12px; }
+
+.detail-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.detail-head .grow { flex: 1; }
+.detail-head h2 { margin: 0; }
+.detail-head button {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.detail-head button:hover { background: #f2f5f8; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.stat { background: #f7f9fb; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat span { display: block; font-size: 11px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.stat b { font-size: 20px; color: var(--brand); }
+
+section h3 { font-size: 14px; margin: 18px 0 8px; color: var(--ink); }
+
 /* ------------------------------------------------ print */
 @media print {
   header, nav, footer, .toolbar button, .actions { display: none !important; }

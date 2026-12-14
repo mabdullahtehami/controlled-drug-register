@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { get } from './api'
 import EntryForm from './components/EntryForm'
+import Products from './components/Products'
 import Register from './components/Register'
 import Reports from './components/Reports'
 
-const TABS = ['Dashboard', 'New Entry', 'Register', 'Stock & Reports', 'Audit Log']
+const TABS = ['Dashboard', 'Products', 'New Entry', 'Register', 'Stock & Reports', 'Audit Log']
 
 export default function App() {
   const [tab, setTab] = useState('Dashboard')
@@ -40,6 +41,7 @@ export default function App() {
 
       <main>
         {tab === 'Dashboard' && <Dashboard s={summary} />}
+        {tab === 'Products' && <Products />}
         {tab === 'New Entry' && <EntryForm user={user} onSaved={() => { load(); setTab('Register') }} />}
         {tab === 'Register' && <Register />}
         {tab === 'Stock & Reports' && <Reports />}
