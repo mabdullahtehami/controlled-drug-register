@@ -8,14 +8,14 @@ export const TYPES = [
 ]
 const FORMS = ['Tablet', 'Capsule', 'Oral Solution', 'Injection', 'Patch', 'Drops', 'Inhaler', 'Suppository']
 const UNITS = ['tablet', 'capsule', 'ml', 'gram', 'patch', 'bottle', 'ampoule']
-const SCHEDULES = ['CD 1', 'CD 2', 'CD 3', 'CD 4', 'CD 5']
+const SCHEDULES = ['CII', 'CIII', 'CIV', 'CV']
 const METHODS = ['Incineration', 'Chemical Denaturing', 'Returned to Collector', 'Licensed Waste Partner']
 
 const empty = (user) => ({
   date: new Date().toISOString().slice(0, 10),
-  txn_type: 'Supplied', item_name: '', strength: '', form: 'Tablet', schedule: 'CD 3',
-  qty: '', unit: 'tablet', patient: '', prescriber: '', prescriber_no: '', rx_no: '',
-  rx_date: '', max_days: '30', supplier: '', invoice: '', batch: '', expiry: '',
+  txn_type: 'Supplied', item_name: '', strength: '', form: 'Tablet', schedule: 'CIII', ndc: '',
+  qty: '', unit: 'tablet', patient: '', prescriber: '', prescriber_dea: '', rx_no: '',
+  rx_date: '', days_supply: '30', supplier: '', invoice: '', batch: '', expiry: '',
   person: user, checked_by: '', method: '', witness: '', certificate: '', notes: '',
 })
 
@@ -24,10 +24,10 @@ export default function EntryForm({ user, onSaved }) {
   const [msg, setMsg] = useState(null)
 
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
-  const Field = ({ k, label, type = 'text' }) => (
+  const Field = ({ k, label, type = 'text', placeholder = '' }) => (
     <label>
       {label}
-      <input type={type} value={f[k]} onChange={set(k)} />
+      <input type={type} value={f[k]} placeholder={placeholder} onChange={set(k)} />
     </label>
   )
   const Select = ({ k, label, options }) => (
@@ -42,7 +42,7 @@ export default function EntryForm({ user, onSaved }) {
   async function save() {
     try {
       await post('/entries', { ...f, qty: Number(f.qty) })
-      setMsg({ ok: true, text: 'Entry saved successfully — running balance updated.' })
+      setMsg({ ok: true, text: 'Entry saved to register — running balance updated.' })
       setF(empty(user))
       setTimeout(onSaved, 800)
     } catch (e) {
@@ -68,9 +68,10 @@ export default function EntryForm({ user, onSaved }) {
           <legend>2. Drug details</legend>
           <Field k="item_name" label="Drug name" />
           <Field k="strength" label="Strength" placeholder="10mg" />
-          <Select k="form" label="Form" options={FORMS} />
-          <Select k="schedule" label="Schedule" options={SCHEDULES} />
-          <Field k="batch" label="Batch no." />
+          <Select k="form" label="Dosage form" options={FORMS} />
+          <Select k="schedule" label="DEA schedule" options={SCHEDULES} />
+          <Field k="ndc" label="NDC code" placeholder="00406-5121-01" />
+          <Field k="batch" label="Lot / batch no." />
           <Field k="expiry" label="Expiry date" type="date" />
         </fieldset>
 
@@ -79,10 +80,10 @@ export default function EntryForm({ user, onSaved }) {
             <legend>3. Prescription (compliance check)</legend>
             <Field k="patient" label="Patient name" />
             <Field k="prescriber" label="Prescriber" />
-            <Field k="prescriber_no" label="Prescriber licence no." />
+            <Field k="prescriber_dea" label="Prescriber DEA no." placeholder="KI2345671" />
             <Field k="rx_no" label="Prescription no." />
             <Field k="rx_date" label="Prescription date" type="date" />
-            <Field k="max_days" label="Max supply (days)" type="number" />
+            <Field k="days_supply" label="Days supply" type="number" />
           </fieldset>
         )}
 
@@ -105,7 +106,7 @@ export default function EntryForm({ user, onSaved }) {
 
         <fieldset>
           <legend>4. Sign-off</legend>
-          <Field k="person" label="Recorded by" />
+          <Field k="person" label="Recorded by (pharmacist)" />
           <Field k="checked_by" label="Checked by (2nd check)" />
           <label className="wide">
             Notes

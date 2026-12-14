@@ -23,7 +23,7 @@ export default function Reports() {
       <table>
         <thead>
           <tr>
-            <th>Drug</th><th>Sch</th><th>Unit</th><th>Balance</th>
+            <th>Drug</th><th>Sch</th><th>NDC</th><th>Unit</th><th>Balance</th>
             <th>Expiry</th><th>Last movement</th><th>Status</th>
           </tr>
         </thead>
@@ -32,6 +32,7 @@ export default function Reports() {
             <tr key={i}>
               <td><b>{r.item_name}</b> {r.strength}<small>{r.form}</small></td>
               <td>{r.schedule}</td>
+              <td>{r.ndc || '—'}</td>
               <td>{r.unit}</td>
               <td><b>{r.balance}</b></td>
               <td>{r.expiry || '—'}{r.expiry_days !== null && <small>{r.expiry_days} days left</small>}</td>

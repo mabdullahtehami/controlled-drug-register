@@ -85,6 +85,8 @@ th { background: #f7f9fb; font-size: 12px; text-transform: uppercase; letter-spa
 td small { display: block; color: var(--muted); font-size: 12px; }
 tbody tr:hover { background: #fafbfd; }
 .notes { max-width: 220px; font-size: 12px; color: var(--muted); }
+.qty-in { color: #137333; font-weight: 600; }
+.qty-out { color: var(--danger); font-weight: 600; }
 
 /* ------------------------------------------------ dashboard */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
@@ -115,10 +117,9 @@ tbody tr:hover { background: #fafbfd; }
   background: #eef1f5;
   color: #45505c;
 }
-.pill.received, .pill.transferred-in, .pill.adjustment-\(\+\) { background: #e6f4ea; color: #137333; }
-.pill.supplied { background: #e8f0fe; color: var(--accent); }
-.pill.destroyed, .pill.adjustment-\(-\) { background: #fdecea; color: var(--danger); }
-.pill.returned-to-supplier, .pill.transferred-out { background: #fff4e6; color: var(--warn); }
+.pill.in { background: #e6f4ea; color: #137333; }
+.pill.out { background: #e8f0fe; color: var(--accent); }
+.pill.bad { background: #fdecea; color: var(--danger); }
 
 .status { padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; background: #e6f4ea; color: #137333; }
 .status.low-stock { background: #fdecea; color: var(--danger); }
@@ -160,6 +161,7 @@ button.primary:hover { background: var(--brand-2); }
 
 .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
 .toolbar input, .toolbar select { margin-top: 0; width: auto; min-width: 200px; }
+.toolbar input[type="date"] { min-width: 150px; }
 .toolbar button {
   border: 1px solid var(--line);
   background: #fff;

@@ -12,7 +12,7 @@ export default function App() {
   const [summary, setSummary] = useState(null)
 
   const load = () => get('/summary').then(setSummary).catch(() => {})
-  useEffect(load, [])
+  useEffect(() => { load() }, [])
 
   return (
     <div className="app">
