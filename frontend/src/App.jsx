@@ -48,7 +48,7 @@ export default function App() {
         {tab === 'Audit Log' && <Audit />}
       </main>
 
-      <footer>Controlled Drug Register v1.0 — every entry is time-stamped and kept in the audit trail.</footer>
+      <footer>Controlled Drug Register v3.0 — every entry is time-stamped and kept in the audit trail.</footer>
     </div>
   )
 }

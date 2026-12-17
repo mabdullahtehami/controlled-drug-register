@@ -5,22 +5,41 @@ const pillClass = (r) => (r.txn_type === 'Destroyed' ? 'bad' : r.signed > 0 ? 'i
 
 export default function Products() {
   const [drugs, setDrugs] = useState([])
-  const [all, setAll] = useState([])
-  const [sel, setSel] = useState(null)
+  const [sel, setSel] = useState(null)      // the product card that is open
+  const [history, setHistory] = useState(null) // its entries, fetched on demand
   const [find, setFind] = useState('')
 
-  useEffect(() => {
-    get('/items').then(setDrugs)
-    get('/entries').then(setAll)
-  }, [])
+  // Only the catalog is loaded here. v2 also downloaded EVERY register
+  // entry on this page just so it could filter them after a click -
+  // now the entries are fetched from the server for that one drug only.
+  useEffect(() => { get('/items').then(setDrugs) }, [])
+
+  const open = (d) => {
+    const p = new URLSearchParams({
+      item_name: d.item_name, strength: d.strength, form: d.form, limit: 500,
+    })
+    setSel(d)
+    setHistory(null)
+    get('/entries?' + p.toString())
+      .then((r) => setHistory(r.items))
+      .catch(() => setHistory([]))
+  }
 
   const list = drugs.filter((d) => JSON.stringify(d).toLowerCase().includes(find.toLowerCase()))
 
   if (sel) {
-    const rows = all.filter(
-      (r) => r.item_name === sel.item_name && r.strength === sel.strength && r.form === sel.form,
-    )
-    return <Detail d={sel} rows={rows} onBack={() => setSel(null)} />
+    if (history === null) {
+      return (
+        <section>
+          <div className="detail-head">
+            <button onClick={() => { setSel(null); setHistory(null) }}>← All drugs</button>
+            <div className="grow"><h2>{sel.item_name} {sel.strength}</h2></div>
+          </div>
+          <p className="muted">Loading register history…</p>
+        </section>
+      )
+    }
+    return <Detail d={sel} rows={history} onBack={() => { setSel(null); setHistory(null) }} />
   }
 
   return (
@@ -35,7 +54,7 @@ export default function Products() {
 
       <div className="products">
         {list.map((d) => (
-          <div className="drug-card" key={d.item_name + d.strength + d.form} onClick={() => setSel(d)}>
+          <div className="drug-card" key={d.item_name + d.strength + d.form} onClick={() => open(d)}>
             <div className="drug-top">
               <h3>{d.item_name}</h3>
               <span className={'sched ' + d.schedule.toLowerCase()}>{d.schedule}</span>
